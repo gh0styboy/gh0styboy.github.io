@@ -3,6 +3,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- link preview img -->
+
+  {% set page_title = config.title %}
+{% if page is defined and page.title %}
+  {% set page_title = page.title ~ " | " ~ config.title %}
+{% elif section is defined and section.title %}
+  {% set page_title = section.title ~ " | " ~ config.title %}
+{% endif %}
+
+{% set preview_description = config.description | default(value="", boolean=true) %}
+{% if page is defined and page.description %}
+  {% set preview_description = page.description %}
+{% elif section is defined and section.description %}
+  {% set preview_description = section.description %}
+{% endif %}
+
+<meta property="og:title" content="{{ page_title | escape }}">
+<meta property="og:description" content="{{ preview_description | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ current_url | default(value=config.base_url) }}">
+<meta property="og:image" content="{{ config.base_url ~ '/preview.jpg' }}">
+<meta property="og:image:alt" content="{{ config.title | escape }}">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page_title | escape }}">
+<meta name="twitter:description" content="{{ preview_description | escape }}">
+<meta name="twitter:image" content="{{ config.base_url ~ '/preview.jpg' }}">
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}gh0stboy{% endblock title %}</title>
