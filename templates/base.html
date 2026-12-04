@@ -3,33 +3,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- link preview img -->
-
   {% set page_title = config.title %}
-{% if page is defined and page.title %}
-  {% set page_title = page.title ~ " | " ~ config.title %}
-{% elif section is defined and section.title %}
-  {% set page_title = section.title ~ " | " ~ config.title %}
-{% endif %}
+  {% if page is defined and page.title %}
+    {% set page_title = page.title ~ " | " ~ config.title %}
+  {% elif section is defined and section.title %}
+    {% set page_title = section.title ~ " | " ~ config.title %}
+  {% endif %}
 
-{% set preview_description = config.description | default(value="", boolean=true) %}
-{% if page is defined and page.description %}
-  {% set preview_description = page.description %}
-{% elif section is defined and section.description %}
-  {% set preview_description = section.description %}
-{% endif %}
+  {% set preview_description = config.description | default(value="", boolean=true) %}
+  {% if page is defined and page.description %}
+    {% set preview_description = page.description %}
+  {% elif section is defined and section.description %}
+    {% set preview_description = section.description %}
+  {% endif %}
 
-<meta property="og:title" content="{{ page_title | escape }}">
-<meta property="og:description" content="{{ preview_description | escape }}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="{{ current_url | default(value=config.base_url) }}">
-<meta property="og:image" content="{{ config.base_url ~ '/preview.jpg' }}">
-<meta property="og:image:alt" content="{{ config.title | escape }}">
+  <meta property="og:title" content="{{ page_title | escape }}">
+  <meta property="og:description" content="{{ preview_description | escape }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ current_url | default(value=config.base_url) }}">
+  <meta property="og:image" content="{{ config.base_url ~ '/preview.jpg' }}">
+  <meta property="og:image:alt" content="{{ config.title | escape }}">
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ page_title | escape }}">
-<meta name="twitter:description" content="{{ preview_description | escape }}">
-<meta name="twitter:image" content="{{ config.base_url ~ '/preview.jpg' }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ page_title | escape }}">
+  <meta name="twitter:description" content="{{ preview_description | escape }}">
+  <meta name="twitter:image" content="{{ config.base_url ~ '/preview.jpg' }}">
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,12 +35,48 @@
   {% block head %}{% endblock head %}
 </head>
 <body>
-  {% block content %}{% endblock content %}
 
-  <footer class="site-footer">
-    this website is
-    <a href="https://github.com/gh0styboy/gh0styboy.github.io">free as in freedom</a>
-    ♡
-  </footer>
+<nav class="social-links" aria-label="Social links">
+  <a href="https://soundcloud.com/gh0styyx" aria-label="SoundCloud">
+    <svg class="soundcloud-icon" viewBox="0 0 2304 1280" aria-hidden="true">
+      <path d="M784 1116l16-241-16-523q-1-10-7.5-17t-16.5-7q-9 0-16 7t-7 17l-14 523 14 241q1 10 7.5 16.5t15.5 6.5q22 0 24-23m296-29l11-211-12-586q0-16-13-24-8-5-16-5t-16 5q-13 8-13 24l-1 6-10 579q0 1 11 236v1q0 10 6 17 9 11 23 11 11 0 20-9 9-7 9-20zM35 747l20 128-20 126q-2 9-9 9t-9-9L0 875l17-128q2-9 9-9t9 9m86-79l26 207-26 203q-2 9-10 9-9 0-9-10L79 875l23-207q0-9 9-9 8 0 10 9m92-38l25 245-25 237q0 11-11 11-10 0-12-11l-21-237 21-245q2-12 12-12 11 0 11 12m94-7l23 252-23 244q-2 13-14 13-13 0-13-13l-21-244 21-252q0-13 13-13 12 0 14 13m94 18l21 234-21 246q-2 16-16 16-6 0-10.5-4.5T370 1121l-20-246 20-234q0-6 4.5-10.5T385 626q14 0 16 15m94-146l21 380-21 246q0 7-5 12.5t-12 5.5q-16 0-18-18l-18-246 18-380q2-18 18-18 7 0 12 5.5t5 12.5m94-86l19 468-19 244q0 8-5.5 13.5T570 1140q-18 0-20-19l-16-244 16-468q2-19 20-19 8 0 13.5 5.5T589 409m98-40l18 506-18 242q-2 21-22 21-19 0-21-21l-16-242 16-506q0-9 6.5-15.5T665 347q9 0 15 6.5t7 15.5m194-4l15 510-15 239q0 1-7.5 17.5T856 1139t-17-7-8-18l-14-239 14-510q0-11 7.5-18t17.5-7 17.5 7 7.5 18m99 19l14 492-14 236q0 11-8 19t-19 8-19-8-9-19l-12-236 12-492q1-12 9-20t19-8 18.5 8 8.5 20m212 492l-14 231q0 13-9 22t-22 9-22-9-10-22l-6-114-6-117 12-636v-3q2-15 12-24 9-7 20-7 8 0 15 5 14 8 16 26zm1112-19q0 117-83 199.5t-200 82.5h-786q-13-2-22-11t-9-22V207q0-23 28-33 85-34 181-34 195 0 338 131.5T1911 595q53-22 110-22 117 0 200 83t83 201"/>
+    </svg>
+  </a>
+
+  <a href="https://open.spotify.com/artist/3ZkK0hGu5Lj79q4g6AKc1T" aria-label="Spotify">
+    <svg viewBox="0 0 170.66 170.66" aria-hidden="true">
+      <path d="m140.08984 77.445312c-1.14843 0-2.34765-.265624-3.4414-.785156C116.4375 66.554688 94.679688 61.445312 71.925781 61.445312c-11.828125 0-23.597656 1.46875-35.050781 4.28125-4.226562 1.039063-8.4375-1.519531-9.476562-5.679687-1.042969-4.226563 1.503906-9.265625 5.664062-10.316406 12.71875-3.121094 25.730469-4.734375 38.863281-4.734375 25.140625 0 49.312499 5.679687 71.656249 16.824218 3.89063 1.921876 5.464844 6.613282 3.53125 10.519532-1.34375 2.707031-4.105469 5.105468-7.02344 5.105468zm-4.53515 25.769528c-1.19922 2.34766-3.59766 6.14844-6.03907 6.14844-1.09375 0-2.13281-.2539-3.17187-.77344-16.93359-8.812496-35.207031-13.238278-54.417969-13.238278-10.574219 0-21.050781 1.359376-31.199219 4.171876-3.652343.988282-7.398437-1.148438-8.382812-4.800782-.988281-3.691406 1.144531-9.890625 4.785156-10.878906 11.304688-3.066406 23.023438-4.640625 34.796875-4.640625 21.089844 0 42.124999 5.109375 60.710939 14.800781 3.38672 1.71875 4.6914 5.824219 2.91797 9.210934zm-10.83594 32.12891c-1.04297 1.93359-3.06641 3.02734-5.09375 3.02734-1 0-1.93359-.21484-2.86719-.73437-13.65234-7.49234-29.167966-11.50391-44.832029-11.50391-9.386719 0-18.707031 1.39844-27.558593 4.16016-3.121094.94531-6.398438-.77344-7.34375-3.85547-.933594-3.06641.785156-9.625 3.851562-10.625 10.050781-3.06641 20.476562-4.67578 31.050781-4.67578 17.648438 0 35.140629 4.47656 50.511719 12.96875 2.85156 1.55859 3.85156 8.37109 2.28125 11.23828zM85.296875.00390625C38.222656.00390625 0 38.222656 0 85.296875c0 47.140625 38.222656 85.363285 85.296875 85.363285 47.140625 0 85.359375-38.22266 85.359375-85.363285 0-47.074219-38.21875-85.29296875-85.359375-85.29296875"/>
+    </svg>
+  </a>
+
+  <a href="https://gh0styz.bandcamp.com" aria-label="Bandcamp">
+    <svg viewBox="0 0 1000 1000" aria-hidden="true">
+      <path d="M0 791.667h694.444L1000 208.333H333.334z"/>
+    </svg>
+  </a>
+
+  <a href="https://www.instagram.com/gh0stboy.musikz/" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"/>
+    </svg>
+  </a>
+
+  <a class="donate-link" href="https://www.buymeacoffee.com/gh0stboy" aria-label="Donate">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h14v9a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V7Zm14 2v5h1a2 2 0 0 0 0-5h-1ZM3 4h2v2H3V4Zm5-2h2v4H8V2Zm5 1h2v3h-2V3Z"/>
+    </svg>
+    <span>donate</span>
+  </a>
+</nav>
+
+{% block content %}{% endblock content %}
+
+<footer class="site-footer">
+  this website is
+  <a href="https://github.com/gh0styboy/gh0styboy.github.io">free as in freedom</a>
+  ♡
+</footer>
+
 </body>
 </html>
+
